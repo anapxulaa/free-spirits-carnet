@@ -1,7 +1,8 @@
 /* Free Spirits World Tour 2026 · todas las fechas.
-   Lista oficial anunciada (OCESA / Live Nation, marzo 2026) + la segunda
-   fecha de CDMX (7 AGO, Palacio de los Deportes) confirmada en la prensa
-   mexicana.
+   Lista oficial anunciada (OCESA / Live Nation, marzo 2026) + fechas
+   agregadas después del anuncio: Buenos Aires 15 MAY (Movistar Arena) y
+   CDMX 7 AGO (Palacio de los Deportes). Revisada contra prensa y
+   boleteras en noviembre de 2026.
 
    Para agregar o corregir una fecha, edita sólo este archivo:
    TD(id, mes, día, ciudad, código, recinto). El prefijo del id
@@ -24,6 +25,7 @@
   const TOUR_DATES = [
     /* Latinoamérica · Apertura */
     TD("ar-bue", 5, 14, "Buenos Aires", "BUE", "Movistar Arena"),
+    TD("ar-bue2", 5, 15, "Buenos Aires", "BUE", "Movistar Arena"),
     TD("ar-ros", 5, 17, "Rosario", "ROS", "Metropolitano Rosario"),
     TD("ar-cor", 5, 21, "Córdoba", "COR", "Plaza de la Música"),
     TD("ar-mdz", 5, 24, "Mendoza", "MDZ", "Arena Maipú"),
