@@ -434,3 +434,5 @@ footer {
 .dz.busy .dz-title::after { content: ""; display: inline-block; width: .9em; height: .9em; margin-left: .5em; vertical-align: -.1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dz-spin .8s linear infinite; }
 @keyframes dz-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .dz.busy .dz-title::after { animation: none; } }
+/* La foto del carnet no se muestra hasta que hay una (evita el ícono de imagen rota). */
+.photo-slot img:not([src]) { display: none; }

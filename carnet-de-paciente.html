@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Haz tu carnet de paciente del Free Spirits Wellness Center: sube tu foto, llena tus datos y marca tus fechas del tour." />
+    <link rel="icon" href="data:," />
+    <title>Carnet de Paciente — Free Spirits Wellness Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --bg: #ece5df;
+  --panel: #fbf8f4;
+  --panel-2: #f3ede7;
+  --ink: #2b2521;
+  --muted: #7d7268;
+  --line: #ddd2c6;
+  --field-bg: #ffffff;
+  --chip: #efe8e0;
+  --chip-ink: #57504c;
+  --btn: #57504c;
+  --btn-ink: #ffffff;
+  --notice-bg: #f9e9e2;
+  --notice-line: #d9a184;
+  --notice-ink: #6e3520;
+  --shadow: 0 12px 32px rgba(64, 52, 44, .12);
+  /* Carnet artwork palette — fixed, from the Free Spirits cover */
+  --mauve: #a08e8a;
+  --taupe: #7e726c;
+  --taupe-deep: #57504c;
+  --card-bg: #fffdfa;
+  --card-ink: #2b2724;
+  --card-muted: #97867c;
+  --card-line: #e7e0d8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171310;
+    --panel: #221d18;
+    --panel-2: #292219;
+    --ink: #f3ece4;
+    --muted: #b3a696;
+    --line: #3b342b;
+    --field-bg: #2b251f;
+    --chip: #322b24;
+    --chip-ink: #e8ddd2;
+    --btn: #e8ddd2;
+    --btn-ink: #2b2521;
+    --notice-bg: #3a2721;
+    --notice-line: #8a5a44;
+    --notice-ink: #f3cdb8;
+    --shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  line-height: 1.45;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 56px; }
+
+/* ---------- Hero ---------- */
+.hero { max-width: 720px; margin-bottom: 26px; }
+.hero-kicker {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .28em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.hero h1 {
+  font-size: clamp(30px, 5.4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+.hero .lede { font-size: clamp(15px, 2.4vw, 17px); color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
+.hero .lede strong { color: var(--ink); font-weight: 700; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.steps li {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .06em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 14px;
+}
+
+/* ---------- Layout ---------- */
+.layout { display: flex; flex-direction: column; gap: 26px; max-width: 880px; margin: 0 auto; }
+.form-panel { min-width: 0; width: 100%; }
+.preview-col { min-width: 0; width: 100%; }
+.result-head { max-width: 720px; margin-bottom: 16px; }
+.result-head h2 { font-size: clamp(22px, 3.6vw, 28px); font-weight: 800; margin: 0 0 8px; }
+.result-head p { color: var(--muted); margin: 0; font-size: 15px; }
+.carnet { margin-left: auto; margin-right: auto; }
+.carnet { max-width: 780px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.block + .block { margin-top: 28px; padding-top: 24px; border-top: 1px dashed var(--line); }
+.block h2 { font-size: 17px; font-weight: 800; margin: 0 0 14px; letter-spacing: .01em; }
+.block h2 em { font-style: normal; font-weight: 600; color: var(--muted); font-size: 14px; }
+.hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.hint.top { margin: 0 0 14px; }
+
+/* ---------- Aviso en línea (errores de la foto) ----------
+   Vive dentro del bloque de la foto, en el flujo normal de la
+   página: empuja el contenido en vez de flotar sobre los campos,
+   y se cierra con su botón. */
+.notice {
+  display: none;
+  align-items: flex-start; gap: 10px;
+  margin-top: 12px;
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-line);
+  color: var(--notice-ink);
+  border-radius: 12px;
+  padding: 11px 8px 11px 14px;
+  font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+.notice.show { display: flex; }
+.notice-msg { flex: 1; padding-top: 5px; }
+.notice-close {
+  flex: none;
+  background: transparent; border: 0; color: inherit;
+  font-size: 20px; line-height: 1; font-weight: 700;
+  width: 34px; min-height: 34px; height: 34px;
+  border-radius: 999px; padding: 0;
+  display: grid; place-items: center;
+}
+.notice-close:hover { background: rgba(0, 0, 0, .08); }
+
+/* ---------- Form controls ---------- */
+.dz {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+  padding: 20px 16px;
+  cursor: pointer;
+  min-height: 104px;
+  transition: border-color .15s, background .15s;
+}
+.dz:hover, .dz:focus-within { border-color: var(--taupe); }
+.dz.dragging { border-color: var(--taupe-deep); background: var(--chip); }
+/* El input va reducido a un punto de 2px en la esquina de la zona
+   (técnica de «visualmente oculto» sin clip ni opacidad 0): su
+   texto nativo «Seleccionar archivo · ningún archivo seleccionado»
+   no cabe ni se ve, pero el control sigue en el DOM, enfocable
+   con teclado y operable. La zona reenvía el toque con
+   input.click() desde su propio manejador de clic — lo que
+   fallaba en navegadores dentro de apps era el reenvío automático
+   de un <label> a su control, no el clic por JS dentro del gesto
+   del usuario. */
+.dz input {
+  position: absolute; top: 8px; left: 8px;
+  width: 2px; height: 2px; min-height: 0;
+  margin: 0; padding: 0; border: 0;
+  overflow: hidden;
+}
+.dz.has-photo svg { display: none; }
+.dz-thumb {
+  width: 68px; height: 68px; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line);
+  margin-bottom: 2px;
+}
+.dz svg { width: 26px; height: 26px; color: var(--taupe); margin-bottom: 2px; }
+.dz-title { font-weight: 700; font-size: 14.5px; }
+.dz-sub { font-size: 12.5px; color: var(--muted); font-family: "IBM Plex Mono", monospace; letter-spacing: .04em; }
+
+.ctl-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.zoom { display: flex; align-items: center; gap: 10px; flex: 1; font-size: 13px; font-weight: 600; color: var(--muted); }
+.zoom input[type="range"] { flex: 1; accent-color: var(--taupe); min-height: 36px; }
+.zoom input[type="range"]:disabled { opacity: .35; }
+
+button { font-family: inherit; cursor: pointer; }
+.ghost {
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+  min-height: 38px; white-space: nowrap;
+}
+.ghost:hover { color: var(--ink); border-color: var(--taupe); }
+
+.field { display: block; margin-bottom: 14px; }
+.field > span {
+  display: block; font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .22em;
+  color: var(--muted); margin-bottom: 6px; text-transform: uppercase;
+}
+.field input[type="text"] {
+  width: 100%; font: inherit; font-size: 16px; font-weight: 600;
+  color: var(--ink); background: var(--field-bg);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 13px; min-height: 46px;
+}
+.field input[type="text"]:focus { outline: 2px solid var(--taupe); outline-offset: 1px; border-color: transparent; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: -4px 0 16px; }
+.chips button {
+  background: var(--chip); color: var(--chip-ink);
+  border: 1px solid transparent; border-radius: 999px;
+  font-size: 13px; font-weight: 600; padding: 8px 13px; min-height: 38px;
+}
+.chips button:hover { border-color: var(--taupe); }
+.chips button.active { background: var(--taupe-deep); color: #fff; }
+@media (prefers-color-scheme: dark) { .chips button.active { background: #e8ddd2; color: #2b2521; } }
+
+/* ---------- Tour dates picker ---------- */
+.date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 480px) { .date-grid { grid-template-columns: 1fr; } }
+.date-btn {
+  text-align: left;
+  background: var(--field-bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; min-height: 56px;
+}
+.date-btn b { display: block; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.date-btn span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+.date-btn:hover { border-color: var(--taupe); }
+.date-btn.active { background: var(--taupe-deep); color: #fff; border-color: var(--taupe-deep); }
+.date-btn.active span { color: rgba(255, 255, 255, .78); }
+@media (prefers-color-scheme: dark) {
+  .date-btn.active { background: #e8ddd2; color: #2b2521; border-color: #e8ddd2; }
+  .date-btn.active span { color: rgba(43, 37, 33, .72); }
+}
+/* Tour desplegable por países */
+.tour-main { border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); padding: 2px 12px 12px; }
+.tour-main > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-weight: 800; font-size: 15px; padding: 12px 2px 10px; min-height: 2rem;
+}
+.tour-main > summary::-webkit-details-marker { display: none; }
+.tour-main-hint { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+.tour-main-chev, .tour-country-chev { flex: none; font-size: 13px; color: var(--muted); transition: transform .18s ease; line-height: 1; }
+.tour-main[open] > summary .tour-main-chev, .tour-country[open] .tour-country-chev { transform: rotate(180deg); }
+.tour-country { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin-top: 10px; overflow: hidden; }
+.tour-country.has-selected { border-color: var(--taupe); }
+.tour-country-summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; min-height: 48px;
+}
+.tour-country-summary::-webkit-details-marker { display: none; }
+.tour-country-name { flex: 1; min-width: 0; font-weight: 800; font-size: 15px; letter-spacing: .01em; }
+.tour-country-meta { display: flex; align-items: center; gap: 8px; flex: none; }
+.tour-country-count { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.tour-country-badge { background: var(--taupe-deep); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .tour-country-badge { background: #e8ddd2; color: #2b2521; } }
+.tour-country .date-grid { padding: 0 12px 12px; }
+.tour-country:not([open]) .date-grid { display: none; }
+.tour-main:not([open]) #tourAll { display: none; }
+@media (prefers-reduced-motion: reduce) { .tour-main-chev, .tour-country-chev { transition: none; } }
+.tour-summary { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.tour-summary p { flex: 1; min-width: 200px; font-size: 13.5px; color: var(--muted); margin: 0; }
+.tour-summary p strong { color: var(--ink); }
+.f .v.ingreso { white-space: normal; line-height: 1.3; }
+.f .v.ingreso span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.folio-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 14px;
+}
+.folio-row .flabel { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .22em; color: var(--muted); }
+.folio-row code { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 600; flex: 1; }
+
+/* ---------- Preview stage ---------- */
+.stage {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(14px, 2.6vw, 22px);
+}
+.stage-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .26em;
+  color: var(--muted); margin: 0 0 12px;
+}
+
+/* ---------- Carnet artwork ---------- */
+.carnet {
+  container-type: inline-size;
+  width: 100%; min-width: 0;
+  background: var(--card-bg); color: var(--card-ink);
+  border: 1px solid #e2dbd4; border-radius: 3.4cqw;
+  aspect-ratio: 8 / 5;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 18px 42px rgba(50, 40, 34, .20);
+  font-size: 16px;
+}
+.cc-top { display: flex; justify-content: space-between; align-items: center; padding: 3.4cqw 4.5cqw 2.4cqw; }
+.cc-brand { display: flex; align-items: center; gap: 1.9cqw; min-width: 0; }
+.cc-logo { flex: none; width: 6.75cqw; height: 6.75cqw; background: var(--taupe-deep); border-radius: 1.5cqw; display: grid; place-items: center; }
+.cc-logo svg { width: 4.9cqw; height: 5.24cqw; display: block; }
+.cc-brand strong { display: block; font-size: 3.6cqw; font-weight: 800; letter-spacing: .03em; line-height: 1; white-space: nowrap; }
+.cc-brand span { display: block; font-family: "IBM Plex Mono", monospace; font-size: 1.55cqw; font-weight: 500; letter-spacing: .44em; color: var(--card-muted); margin-top: .9cqw; white-space: nowrap; }
+.cc-doc { text-align: right; flex: none; }
+.cc-doc b { display: block; font-family: "IBM Plex Mono", monospace; font-size: 1.8cqw; font-weight: 600; letter-spacing: .16em; }
+.cc-doc span { display: block; font-family: "IBM Plex Mono", monospace; font-size: 1.8cqw; font-weight: 500; color: var(--card-muted); margin-top: .9cqw; }
+.cc-rule { height: 1px; background: var(--card-line); margin: 0 4.5cqw; }
+.cc-body { flex: 1; display: flex; gap: 3.4cqw; padding: 2.6cqw 4.5cqw 3cqw; min-height: 0; }
+.cc-photo {
+  position: relative; flex: 0 0 29.5%;
+  background: var(--mauve); border-radius: 1.6cqw; overflow: hidden;
+  touch-action: none; cursor: grab;
+}
+.cc-photo:active { cursor: grabbing; }
+.photo-slot img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+.photo-ph {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1cqw;
+  color: #fff; text-align: center; padding: 2cqw; pointer-events: none;
+}
+.photo-ph b { font-size: 2.6cqw; font-weight: 800; letter-spacing: .05em; }
+.photo-ph span { font-family: "IBM Plex Mono", monospace; font-size: 1.45cqw; letter-spacing: .14em; opacity: .88; }
+.cc-fields { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: .4cqw 0; }
+.f label {
+  display: block; font-family: "IBM Plex Mono", monospace;
+  font-size: 1.35cqw; font-weight: 500; letter-spacing: .3em;
+  color: var(--card-muted); margin-bottom: .75cqw;
+}
+.f .v { font-weight: 600; font-size: 2.45cqw; line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f .v.name { font-weight: 800; font-size: 4.1cqw; text-transform: uppercase; letter-spacing: .01em; }
+.f .v.mono { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 2cqw; }
+.f-row { display: flex; gap: 3cqw; }
+.f-row .f { flex: 1; min-width: 0; }
+.f-row.bottom { align-items: end; }
+.cc-barcode { position: relative; width: 28.5cqw; height: 6cqw; flex: none; overflow: hidden; }
+.cc-barcode i { position: absolute; top: 0; bottom: 0; background: var(--card-ink); display: block; }
+.cc-strip {
+  background: var(--taupe); color: #fff;
+  display: flex; justify-content: space-between; align-items: center; gap: 2cqw;
+  padding: 2.1cqw 4.5cqw;
+}
+.cc-strip b { font-size: 2.05cqw; font-weight: 700; letter-spacing: .13em; white-space: nowrap; }
+.cc-strip span { font-family: "IBM Plex Mono", monospace; font-size: 1.55cqw; font-weight: 500; letter-spacing: .3em; white-space: nowrap; }
+
+/* ---------- Guardar ---------- */
+.downloads { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.btn-primary {
+  width: 100%; border-radius: 14px; font-size: 16px; font-weight: 700;
+  padding: 14px 18px; min-height: 52px;
+}
+.btn-primary { background: var(--btn); color: var(--btn-ink); border: 1px solid var(--btn); }
+.downloads .hint { text-align: center; margin: 0; }
+
+footer {
+  margin-top: 40px; text-align: center;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .24em;
+  color: var(--muted);
+}
+.credit {
+  margin-top: 14px; text-align: center;
+  font-size: 13.5px; color: var(--muted); line-height: 1.5;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.credit strong { color: var(--ink); font-weight: 700; }
+.credit-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.credit a {
+  color: var(--taupe-deep); font-weight: 700; text-decoration: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  padding: 10px 16px; min-height: 44px;
+  display: inline-flex; align-items: center; line-height: 1.2; white-space: nowrap;
+}
+.credit a:hover { color: var(--ink); border-color: var(--taupe); }
+@media (prefers-color-scheme: dark) { .credit a { color: #e8ddd2; } }
+.toast {
+  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translate(-50%, 0);
+  background: var(--taupe-deep); color: #fff;
+  font-size: 13.5px; font-weight: 600; line-height: 1.35;
+  padding: 8px 8px 8px 16px; border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+  z-index: 50;
+  width: max-content; max-width: calc(100vw - 24px);
+  display: none; align-items: center; gap: 8px; text-align: left;
+}
+.toast.show { display: flex; animation: toast-in .28s ease; }
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .toast.show { animation: none; } }
+.toast-close {
+  flex: none;
+  background: transparent; border: 0; color: inherit;
+  font-size: 18px; line-height: 1; font-weight: 700;
+  width: 32px; min-height: 32px; height: 32px;
+  border-radius: 999px; padding: 0;
+  display: grid; place-items: center;
+}
+.toast-close:hover { background: rgba(0, 0, 0, .12); }
+@media (prefers-color-scheme: dark) { .toast { background: #e8ddd2; color: #2b2521; } }
+
+/* ---------- Hoja para guardar (fallback universal) ---------- */
+.save-modal {
+  position: fixed; inset: 0; z-index: 60;
+  display: none; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(20, 16, 13, .62);
+}
+.save-modal.open { display: flex; }
+.save-card {
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 20px; width: 100%; max-width: 460px;
+  max-height: calc(100dvh - 36px); overflow: auto;
+  text-align: center;
+}
+.save-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+.save-card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.save-card p strong { color: var(--ink); }
+.save-card img {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--line); border-radius: 12px;
+  margin-bottom: 14px;
+}
+.save-actions { display: flex; flex-direction: column; gap: 9px; }
+.save-actions .btn-primary { margin: 0; }
+.save-actions .ghost { min-height: 46px; font-size: 14.5px; }
+
+/* ---------- Utilidades (antes eran estilos en línea) ---------- */
+.is-hidden { display: none !important; }
+.hint-tight { margin: -4px 0 14px; }
+.tour-main-right { display: flex; align-items: center; gap: 10px; }
+.dz.busy { pointer-events: none; opacity: .7; }
+.dz.busy .dz-title::after { content: ""; display: inline-block; width: .9em; height: .9em; margin-left: .5em; vertical-align: -.1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dz-spin .8s linear infinite; }
+@keyframes dz-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dz.busy .dz-title::after { animation: none; } }
+/* La foto del carnet no se muestra hasta que hay una (evita el ícono de imagen rota). */
+.photo-slot img:not([src]) { display: none; }
+</style>
+    <!-- Scripts clásicos (no módulos): así también funciona con doble clic. El orden importa. -->
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <p class="hero-kicker">FREE SPIRITS WELLNESS CENTER ✦ REGISTRO DE PACIENTES</p>
+        <h1>Haz tu carnet de paciente</h1>
+        <p class="lede">Sube tu foto, llena tus datos y marca las fechas del tour a las que fuiste. Al final de la página tu carnet queda listo para guardarlo.</p>
+      </header>
+
+      <div class="layout">
+        <!-- ================= FORMULARIO ================= -->
+        <section class="panel form-panel" aria-label="Datos del carnet">
+          <div class="block">
+            <h2>1 · Tu foto</h2>
+            <div class="dz" id="dzMain">
+              <!-- accept="image/*" a secas: si se agregan extensiones (.heic),
+                   Android abre el explorador de archivos en vez de la galería. -->
+              <input type="file" id="fileMain" accept="image/*" aria-label="Sube tu foto" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <img class="dz-thumb" id="dzThumb" alt="Tu foto elegida" hidden />
+              <span class="dz-title" id="dzMainTitle">Toca o arrastra tu foto</span>
+              <span class="dz-sub">CUALQUIER FOTO DE TU GALERÍA SIRVE</span>
+            </div>
+            <div class="ctl-row">
+              <label class="zoom"><span>Zoom</span><input type="range" id="zoomMain" min="1" max="2.5" step="0.01" value="1" disabled aria-label="Zoom de la foto principal" /></label>
+              <button type="button" class="ghost" id="clearMain">Quitar foto</button>
+            </div>
+            <div class="notice" id="photoNotice" role="alert">
+              <span class="notice-msg" id="photoNoticeMsg"></span>
+              <button type="button" class="notice-close" id="photoNoticeClose" aria-label="Cerrar aviso">×</button>
+            </div>
+            <p class="hint">Cualquier foto sirve, tal cual. Puedes arrastrarla sobre tu carnet para acomodarla.</p>
+          </div>
+
+          <div class="block">
+            <h2>2 · Tus datos de paciente</h2>
+            <label class="field">
+              <span>Paciente · tu nombre</span>
+              <input type="text" id="inName" placeholder="Escribe tu nombre" maxlength="42" autocomplete="off" />
+            </label>
+            <div class="grid2">
+              <label class="field">
+                <span>Edad física</span>
+                <input type="text" id="inAgeF" placeholder="Ej. 25" maxlength="3" inputmode="numeric" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Edad mental</span>
+                <input type="text" id="inAgeM" placeholder="Elige una idea o escribe la tuya" maxlength="40" autocomplete="off" />
+              </label>
+            </div>
+            <div class="chips" id="chipsAgeM" aria-label="Ideas para tu edad mental"></div>
+            <label class="field">
+              <span>Diagnóstico</span>
+              <input type="text" id="inDiag" placeholder="Elige una idea o escribe la tuya" maxlength="46" autocomplete="off" />
+            </label>
+            <div class="chips" id="chipsDiag" aria-label="Ideas para tu diagnóstico"></div>
+            <div class="grid2">
+              <label class="field">
+                <span>Peso · opcional</span>
+                <input type="text" id="inPeso" placeholder="Ej. 62 kg" maxlength="12" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Estatura · opcional</span>
+                <input type="text" id="inEstatura" placeholder="Ej. 1.65 m" maxlength="12" autocomplete="off" />
+              </label>
+            </div>
+            <p class="hint hint-tight">Si los dejas vacíos, no salen en tu carnet.</p>
+            <div class="folio-row">
+              <span class="flabel">FOLIO</span>
+              <code id="folioTxt">N.º 00001</code>
+              <button type="button" class="ghost" id="btnFolio">↻ Otro folio</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <h2>3 · Tus fechas del tour</h2>
+            <p class="hint top">Toca un país y marca <strong>todos</strong> los conciertos a los que fuiste.</p>
+            <details class="tour-main" open>
+              <summary><span>Países del tour</span><span class="tour-main-right"><span class="tour-main-hint" id="tourMainHint"></span><span class="tour-main-chev" aria-hidden="true">▾</span></span></summary>
+              <div id="tourAll"></div>
+            </details>
+            <div class="tour-summary">
+              <p id="tourSummary"></p>
+              <button type="button" class="ghost" id="btnTourClear">Limpiar fechas</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= RESULTADO FINAL ================= -->
+        <section class="preview-col" aria-label="Tu imagen final">
+          <div class="result-head">
+            <h2>Tu carnet, listo</h2>
+            <p>Guárdalo en tu teléfono y compártelo donde quieras.</p>
+          </div>
+          <div>
+            <div class="stage">
+              <p class="stage-label">TU CARNET</p>
+              <div class="carnet" id="carnetCard">
+                <div class="cc-top">
+                  <div class="cc-brand">
+                    <div class="cc-logo" aria-hidden="true">
+                      <svg viewBox="-6 -6 311 332" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="butt" aria-hidden="true"><path d="M23 156 V69 A46 46 0 0 1 69 23 H139"/><path d="M171 156 V69 A46 46 0 0 1 217 23 H299"/><path d="M139 183 H69 A46 46 0 0 0 23 229 V320"/><path d="M276 157 V251 A46 46 0 0 1 230 297 H149"/></svg>
+                    </div>
+                    <div>
+                      <strong>FREE SPIRITS</strong>
+                      <span>WELLNESS CENTER</span>
+                    </div>
+                  </div>
+                  <div class="cc-doc">
+                    <b>CARNET DE PACIENTE</b>
+                    <span class="pv-folio">N.º 00001</span>
+                  </div>
+                </div>
+                <div class="cc-rule"></div>
+                <div class="cc-body">
+                  <div class="cc-photo photo-slot" id="boxMain">
+                    <img id="imgMain" alt="Tu foto en el carnet" draggable="false" />
+                    <div class="photo-ph" id="phMain"><b>TU FOTO</b><span>SUBE UNA FOTO</span></div>
+                  </div>
+                  <div class="cc-fields">
+                    <div class="f">
+                      <label>PACIENTE</label>
+                      <div class="v name" id="pvName">Tu nombre</div>
+                    </div>
+                    <div class="f-row">
+                      <div class="f">
+                        <label>EDAD FÍSICA</label>
+                        <div class="v" id="pvAgeF">—</div>
+                      </div>
+                      <div class="f">
+                        <label>EDAD MENTAL</label>
+                        <div class="v" id="pvAgeM">—</div>
+                      </div>
+                    </div>
+                    <div class="f">
+                      <label>DIAGNÓSTICO</label>
+                      <div class="v" id="pvDiag">—</div>
+                    </div>
+                    <div class="f-row is-hidden" id="pvVitals">
+                      <div class="f">
+                        <label>PESO</label>
+                        <div class="v" id="pvPeso">—</div>
+                      </div>
+                      <div class="f">
+                        <label>ESTATURA</label>
+                        <div class="v" id="pvEstatura">—</div>
+                      </div>
+                    </div>
+                    <div class="f-row bottom">
+                      <div class="f">
+                        <label>INGRESOS · TOUR</label>
+                        <div class="v mono ingreso" id="pvDate">—</div>
+                      </div>
+                      <div class="cc-barcode" id="pvBarcode" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cc-strip">
+                  <b>LIBERACIÓN ESPIRITUAL 100%</b>
+                  <span>CUERPO · ALMA · ESPÍRITU</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="downloads">
+              <button type="button" class="btn-primary dl-carnet" id="btnSave">Guardar mi carnet</button>
+              <p class="hint">Toca <strong>«Guardar mi carnet»</strong> y selecciona <strong>«Guardar imagen»</strong>: queda en tu galería.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>FREE SPIRITS WELLNESS CENTER ✦ CUERPO · ALMA · ESPÍRITU</footer>
+      <p class="credit"><span>Hecho por <strong>Ana Pau Galindo</strong></span><span class="credit-links"><a href="https://www.instagram.com/anapxula" target="_blank" rel="noopener">Instagram · @anapxula</a><a href="https://twitter.com/p4uchix" target="_blank" rel="noopener">Twitter · @p4uchix</a></span></p>
+    </main>
+
+    <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" class="toast-close" id="toastClose" aria-label="Cerrar aviso">×</button></div>
+
+    <div class="save-modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+      <div class="save-card">
+        <h3 id="saveTitle">Guarda tu carnet</h3>
+        <p><strong>Mantén presionada la imagen</strong> y selecciona «Guardar imagen».</p>
+        <img id="saveImg" alt="Tu carnet de paciente, listo para guardar" />
+        <div class="save-actions">
+          <button type="button" class="btn-primary" id="btnSaveShare">Guardar en Fotos</button>
+          <button type="button" class="ghost" id="btnSaveClose">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript><p style="text-align:center;padding:16px">Activa JavaScript para crear tu carnet.</p></noscript>
+    <script>
+/* Utilidades compartidas por todos los módulos. */
+(function (FS) {
+  "use strict";
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  function slugify(s) {
+    return (s || "paciente")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "paciente";
+  }
+
+  /* Mide texto con un canvas oculto para encoger la letra cuando no cabe. */
+  const measureCtx = document.createElement("canvas").getContext("2d");
+  function fitScale(text, font, maxW) {
+    measureCtx.font = font;
+    const w = measureCtx.measureText(text).width * 1.12;
+    return w > maxW ? Math.max(maxW / w, 0.3) : 1;
+  }
+
+  /* Carga un <script> clásico bajo demanda (para heic2any). */
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); reject(new Error("No cargó " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  Object.assign(FS, { $, $$, clamp, pad2, slugify, fitScale, loadScript });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Avisos de la interfaz: toast inferior y aviso en línea del bloque de foto. */
+(function (FS) {
+  "use strict";
+  const { $ } = FS;
+  /* ---------- Toast ---------- */
+  let toastTimer = null;
+
+  function hideToast() {
+    $("#toast").classList.remove("show");
+    clearTimeout(toastTimer);
+  }
+
+  function toast(msg, ms = 3600) {
+    $("#toastMsg").textContent = msg;
+    $("#toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, ms);
+  }
+
+  /* ---------- Aviso en línea (errores de la foto) ----------
+     Vive dentro del bloque de la foto, en el flujo de la página:
+     nunca flota sobre los campos y se cierra con la ×. */
+  function showNotice(msg) {
+    $("#photoNoticeMsg").textContent = msg;
+    $("#photoNotice").classList.add("show");
+  }
+
+  function hideNotice() {
+    $("#photoNotice").classList.remove("show");
+  }
+
+  function initUI() {
+    $("#toastClose").addEventListener("click", hideToast);
+    $("#photoNoticeClose").addEventListener("click", hideNotice);
+  }
+
+  Object.assign(FS, { hideToast, toast, showNotice, hideNotice, initUI });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Convierte cualquier archivo que entregue la galería en una imagen lista
+   para el carnet. Es la parte que más fallaba, así que la lógica es:
+
+   1. Rechazar sólo lo que claramente NO es foto (video, PDF, texto…).
+      Antes se rechazaba todo lo que no tuviera tipo MIME image/* ni
+      extensión conocida, y algunas galerías de Android entregan
+      «application/octet-stream» sin extensión: la foto era válida y
+      la página decía que no lo era.
+   2. Intentar abrirla de forma nativa. Safari en iPhone abre HEIC sin
+      ayuda y casi siempre lo convierte a JPG al elegirla, así que esto
+      resuelve la gran mayoría de los casos al instante.
+   3. Sólo si falla Y la firma del archivo dice HEIC, descargar heic2any
+      (≈1 MB) bajo demanda y convertir. Antes se cargaba siempre, en el
+      <head>, bloqueando la página aunque nadie lo necesitara.
+   4. Reducir fotos enormes a 2400 px por lado, conservando la
+      transparencia de los PNG (antes se pasaban a JPG y el fondo
+      transparente salía negro).
+*/
+(function (FS) {
+  "use strict";
+  const { loadScript } = FS;
+  const MAX_DIM = 2400;
+  const HEIC_CDNS = [
+    "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js",
+    "https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js"
+  ];
+
+  class PhotoError extends Error {
+    constructor(code) { super(code); this.code = code; }
+  }
+
+  const PHOTO_MESSAGES = {
+    "not-image": "Ese archivo no parece una foto. Elige una imagen JPG, PNG o HEIC de tu galería.",
+    "empty": "La foto llegó vacía. Si está en la nube (Google Fotos / iCloud), descárgala a tu teléfono y vuelve a intentarlo.",
+    "heic-lib": "No se pudo cargar el conversor de fotos de iPhone. Revisa tu conexión y vuelve a intentarlo.",
+    "heic": "No se pudo convertir esa foto de iPhone. Prueba con otra o haz una captura de pantalla de la foto y súbela.",
+    "decode": "No se pudo abrir esa foto. Prueba con otra foto de tu galería."
+  };
+
+  /* ---------- Paso 1: ¿es claramente otra cosa? ---------- */
+  const NOT_IMAGE_TYPE = /^(video|audio|text)\/|^application\/(pdf|zip|json|msword|vnd\.)/i;
+  const NOT_IMAGE_EXT = /\.(mp4|mov|m4v|webm|avi|mkv|mp3|wav|m4a|pdf|txt|docx?|xlsx?|pptx?|zip|json)$/i;
+
+  function isClearlyNotImage(file) {
+    return NOT_IMAGE_TYPE.test(file.type || "") || NOT_IMAGE_EXT.test(file.name || "");
+  }
+
+  /* ---------- Paso 2: abrir la imagen ---------- */
+  function decode(blob) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        if (!img.naturalWidth || !img.naturalHeight) {
+          URL.revokeObjectURL(url);
+          reject(new PhotoError("decode"));
+          return;
+        }
+        resolve({ img, url });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new PhotoError("decode")); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- Paso 3: HEIC ---------- */
+  async function looksHeic(file) {
+    const t = (file.type || "").toLowerCase();
+    if (t.includes("heic") || t.includes("heif")) return true;
+    if (/\.(heic|heif)$/i.test(file.name || "")) return true;
+    try {
+      /* Firma del archivo: caja «ftyp» con marca HEIC/HEIF. */
+      const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const str = (o) => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+      return str(4) === "ftyp" && /^(heic|heix|hevc|hevx|hevm|hevs|heim|heis|mif1|mif2|msf1)/i.test(str(8));
+    } catch {
+      return false;
+    }
+  }
+
+  let heicLibPromise = null;
+  function loadHeicLib() {
+    if (typeof window.heic2any === "function") return Promise.resolve(window.heic2any);
+    if (!heicLibPromise) {
+      heicLibPromise = HEIC_CDNS.reduce(
+        (p, src) => p.catch(() => loadScript(src)),
+        Promise.reject(new Error("start"))
+      ).then(() => {
+        if (typeof window.heic2any !== "function") throw new Error("heic2any");
+        return window.heic2any;
+      });
+      /* Si falla, se permite reintentar en el siguiente intento. */
+      heicLibPromise.catch(() => { heicLibPromise = null; });
+    }
+    return heicLibPromise;
+  }
+
+  async function convertHeic(file) {
+    let heic2any;
+    try { heic2any = await loadHeicLib(); }
+    catch { throw new PhotoError("heic-lib"); }
+    let out;
+    try { out = await heic2any({ blob: file, toType: "image/jpeg", quality: 0.92 }); }
+    catch { throw new PhotoError("heic"); }
+    const blob = Array.isArray(out) ? out[0] : out;
+    if (!blob) throw new PhotoError("heic");
+    return decode(blob);
+  }
+
+  /* ---------- Paso 4: reducir fotos gigantes ---------- */
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise((resolve) => {
+      if (!canvas.toBlob) { resolve(null); return; }
+      canvas.toBlob((b) => resolve(b), type, quality);
+    });
+  }
+
+  async function downscale(decoded, sourceType) {
+    const { img } = decoded;
+    const big = Math.max(img.naturalWidth, img.naturalHeight);
+    if (big <= MAX_DIM) return decoded;
+    try {
+      const sc = MAX_DIM / big;
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.naturalWidth * sc);
+      cv.height = Math.round(img.naturalHeight * sc);
+      const ctx = cv.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      const keepAlpha = /png|webp|gif|avif/i.test(sourceType || "");
+      const blob = await canvasToBlob(cv, keepAlpha ? "image/png" : "image/jpeg", 0.92);
+      if (!blob) return decoded;
+      const small = await decode(blob);
+      URL.revokeObjectURL(decoded.url);
+      return small;
+    } catch {
+      return decoded; /* Si algo falla, se usa la foto original. */
+    }
+  }
+
+  /**
+   * Carga un archivo de foto.
+   * @param {File} file
+   * @param {(state: "converting") => void} [onStatus]
+   * @returns {Promise<{img: HTMLImageElement, url: string}>}
+   */
+  async function loadPhoto(file, onStatus) {
+    if (!file) throw new PhotoError("decode");
+    if (isClearlyNotImage(file)) throw new PhotoError("not-image");
+    if (file.size === 0) throw new PhotoError("empty");
+
+    let decoded;
+    try {
+      decoded = await decode(file);
+    } catch {
+      if (!(await looksHeic(file))) throw new PhotoError("decode");
+      if (onStatus) onStatus("converting");
+      decoded = await convertHeic(file);
+    }
+    return downscale(decoded, file.type);
+  }
+
+  Object.assign(FS, { PhotoError, PHOTO_MESSAGES, loadPhoto });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Recuadro de foto del carnet: encuadre tipo «cover», zoom y arrastre. */
+(function (FS) {
+  "use strict";
+  const { clamp } = FS;
+  function createPhotoSlot(box, imgEl, placeholder) {
+    const st = { img: null, url: null, zoom: 1, px: 0.5, py: 0.5 };
+
+    function coverScale(cw, ch) {
+      return Math.max(cw / st.img.naturalWidth, ch / st.img.naturalHeight) * st.zoom;
+    }
+
+    function layout() {
+      if (!st.img) {
+        imgEl.style.display = "none";
+        placeholder.style.display = "flex";
+        return;
+      }
+      imgEl.style.display = "block";
+      placeholder.style.display = "none";
+      const cw = box.clientWidth, ch = box.clientHeight;
+      if (!cw || !ch) return;
+      const s = coverScale(cw, ch);
+      const dw = st.img.naturalWidth * s, dh = st.img.naturalHeight * s;
+      imgEl.style.width = dw + "px";
+      imgEl.style.height = dh + "px";
+      imgEl.style.left = (cw - dw) * st.px + "px";
+      imgEl.style.top = (ch - dh) * st.py + "px";
+    }
+
+    /* Arrastrar para acomodar la foto (dedo o mouse). */
+    let drag = null;
+    box.addEventListener("pointerdown", (e) => {
+      if (!st.img) return;
+      e.preventDefault();
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, px: st.px, py: st.py };
+      try { box.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (!drag || drag.id !== e.pointerId || !st.img) return;
+      const cw = box.clientWidth, ch = box.clientHeight;
+      const s = coverScale(cw, ch);
+      const rx = st.img.naturalWidth * s - cw, ry = st.img.naturalHeight * s - ch;
+      if (rx > 0) st.px = clamp(drag.px - (e.clientX - drag.x) / rx, 0, 1);
+      if (ry > 0) st.py = clamp(drag.py - (e.clientY - drag.y) / ry, 0, 1);
+      layout();
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) =>
+      box.addEventListener(ev, () => { drag = null; })
+    );
+
+    /* El carnet usa container queries: su tamaño cambia sin que cambie la
+       ventana (rotar el teléfono, barra de direcciones…). ResizeObserver
+       recalcula el encuadre siempre que el recuadro cambia de tamaño. */
+    if (typeof ResizeObserver === "function") new ResizeObserver(layout).observe(box);
+    else window.addEventListener("resize", layout);
+
+    function releaseUrl() {
+      if (st.url) URL.revokeObjectURL(st.url);
+      st.url = null;
+    }
+
+    return {
+      st,
+      layout,
+      /** @param {{img: HTMLImageElement, url: string}} photo */
+      setImage(photo) {
+        releaseUrl();
+        st.img = photo.img;
+        st.url = photo.url;
+        st.zoom = 1; st.px = 0.5; st.py = 0.5;
+        imgEl.src = photo.url;
+        layout();
+      },
+      clear() {
+        releaseUrl();
+        st.img = null;
+        imgEl.removeAttribute("src");
+        layout();
+      },
+      setZoom(z) { st.zoom = z; layout(); }
+    };
+  }
+
+  Object.assign(FS, { createPhotoSlot });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Zona de subida: toque, arrastrar y soltar, zoom y quitar foto. */
+(function (FS) {
+  "use strict";
+  const { loadPhoto, PhotoError, PHOTO_MESSAGES, toast, showNotice, hideNotice } = FS;
+  const TEXTS = {
+    empty: "Toca o arrastra tu foto",
+    busy: "Abriendo tu foto",
+    converting: "Convirtiendo tu foto de iPhone",
+    done: "¡Foto lista! Toca para cambiarla"
+  };
+
+  function initPhotoUpload({ dz, input, slot, zoom, title, thumb, clearBtn }) {
+    /* Cada carga lleva un número: si la persona elige otra foto mientras
+       la primera todavía se procesa, el resultado viejo se descarta en vez
+       de pisar a la nueva (antes podía quedar la foto equivocada). */
+    let loadId = 0;
+
+    const setTitle = (t) => { title.textContent = t; };
+    const setBusy = (on) => {
+      dz.classList.toggle("busy", on);
+      dz.setAttribute("aria-busy", on ? "true" : "false");
+    };
+
+    function showPhoto(photo) {
+      slot.setImage(photo);
+      zoom.disabled = false;
+      zoom.value = 1;
+      thumb.src = photo.url;
+      thumb.hidden = false;
+      dz.classList.add("has-photo");
+      setTitle(TEXTS.done);
+      toast("¡Foto lista! Ya está en tu carnet, al final de la página.");
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      const id = ++loadId;
+      hideNotice();
+      setBusy(true);
+      setTitle(TEXTS.busy);
+      try {
+        const photo = await loadPhoto(file, () => {
+          if (id === loadId) setTitle(TEXTS.converting);
+        });
+        if (id !== loadId) { URL.revokeObjectURL(photo.url); return; }
+        showPhoto(photo);
+      } catch (err) {
+        if (id !== loadId) return;
+        const code = err instanceof PhotoError ? err.code : "decode";
+        showNotice(PHOTO_MESSAGES[code] || PHOTO_MESSAGES.decode);
+        setTitle(slot.st.img ? TEXTS.done : TEXTS.empty);
+        console.warn("[carnet] foto:", code, err);
+      } finally {
+        if (id === loadId) setBusy(false);
+      }
+    }
+
+    input.addEventListener("change", () => {
+      const file = input.files && input.files[0];
+      /* Se limpia DESPUÉS de leer el archivo, para poder volver a elegir
+         la misma foto y que dispare «change» otra vez. */
+      input.value = "";
+      handleFile(file);
+    });
+
+    /* Toda la zona funciona como botón: reenvía el toque al input dentro
+       del mismo gesto del usuario (los <label> fallan en navegadores
+       dentro de apps como Instagram o TikTok). */
+    dz.addEventListener("click", (e) => {
+      if (e.target === input || dz.classList.contains("busy")) return;
+      input.click();
+    });
+
+    /* Arrastrar y soltar (escritorio). El contador evita el parpadeo de
+       «dragleave» al pasar sobre los elementos hijos de la zona. */
+    let dragDepth = 0;
+    dz.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; dz.classList.add("dragging"); });
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); });
+    dz.addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) dz.classList.remove("dragging"); });
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      dz.classList.remove("dragging");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      handleFile(f);
+    });
+    /* Soltar la foto fuera de la zona no debe abrirla en otra pestaña
+       y hacer perder todo lo capturado. */
+    ["dragover", "drop"].forEach((ev) =>
+      window.addEventListener(ev, (e) => { if (!dz.contains(e.target)) e.preventDefault(); })
+    );
+
+    zoom.addEventListener("input", () => slot.setZoom(parseFloat(zoom.value)));
+
+    clearBtn.addEventListener("click", () => {
+      loadId++; /* cancela cualquier carga en curso */
+      setBusy(false);
+      hideNotice();
+      slot.clear();
+      zoom.disabled = true;
+      zoom.value = 1;
+      thumb.hidden = true;
+      thumb.removeAttribute("src");
+      dz.classList.remove("has-photo");
+      setTitle(TEXTS.empty);
+    });
+  }
+
+  Object.assign(FS, { initPhotoUpload });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Datos del paciente: campos de texto, chips de ideas y vista previa. */
+(function (FS) {
+  "use strict";
+  const { $, $$, fitScale } = FS;
+  const NAME_FONT = "800 33px Archivo, system-ui, sans-serif";
+  const VAL_FONT = "600 19.5px Archivo, system-ui, sans-serif";
+
+  const AGE_IDEAS = [
+    "12 años con deudas de adulto",
+    "5 años, pero con juntas",
+    "87 años, alma de abuela",
+    "16 con tarjeta de crédito",
+    "En pausa desde 2019",
+    "Depende del café",
+    "Espíritu libre, edad indefinida",
+    "Se quedó en la era Papota"
+  ];
+
+  const DIAG_IDEAS = [
+    "Ca7oholic",
+    "Pacoholic",
+    "Adicto al 6-7",
+    "Ca7oholic & Pacoholic",
+    "Ca7oholic, sin remedio",
+    "Pacoholic en rehabilitación (no quiere)",
+    "Espíritu libre crónico",
+    "Liberación espiritual en proceso",
+    "Paciente permanente del Wellness Center",
+    "Recae en cada fecha del tour",
+    "No supera el Free Spirits Tour",
+    "Sobredosis de música en vivo",
+    "Fiebre de concierto crónica",
+    "No supera la era Papota",
+    "Corazón roto por el encore",
+    "Adicción al confeti",
+    "El mismo álbum en loop desde 2025"
+  ];
+
+  const inputs = {};
+
+  /** Valores actuales, ya con sus textos por defecto. */
+  function getValues() {
+    const v = (el) => el.value.trim();
+    return {
+      rawName: v(inputs.name),
+      name: v(inputs.name) || "Tu nombre",
+      ageF: v(inputs.ageF) || "—",
+      ageM: v(inputs.ageM) || "—",
+      diag: v(inputs.diag) || "—",
+      peso: v(inputs.peso),
+      estatura: v(inputs.estatura)
+    };
+  }
+
+  /* Las medidas se calculan sobre una tarjeta de 800 px de ancho; dividir
+     entre 8 las convierte a cqw (1cqw = 1 % del ancho del carnet). */
+  const toCqw = (px) => px / 8 + "cqw";
+
+  function syncFields() {
+    const d = getValues();
+    const pvName = $("#pvName");
+    pvName.textContent = d.name;
+    pvName.style.fontSize = toCqw(33 * fitScale(d.name.toUpperCase(), NAME_FONT, 440));
+
+    $("#pvAgeF").textContent = d.ageF;
+
+    const pvAgeM = $("#pvAgeM");
+    pvAgeM.textContent = d.ageM;
+    pvAgeM.style.fontSize = toCqw(19.5 * fitScale(d.ageM, VAL_FONT, 205));
+
+    const pvDiag = $("#pvDiag");
+    pvDiag.textContent = d.diag;
+    pvDiag.style.fontSize = toCqw(19.5 * fitScale(d.diag, VAL_FONT, 440));
+
+    const hasVitals = !!(d.peso || d.estatura);
+    $("#pvVitals").classList.toggle("is-hidden", !hasVitals);
+    $("#pvPeso").textContent = d.peso || "—";
+    $("#pvEstatura").textContent = d.estatura || "—";
+  }
+
+  function buildChips(container, input, options) {
+    const paint = () =>
+      $$("button", container).forEach((b) => b.classList.toggle("active", b.textContent === input.value));
+    options.forEach((opt) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = opt;
+      b.addEventListener("click", () => {
+        input.value = opt;
+        paint();
+        syncFields();
+      });
+      container.appendChild(b);
+    });
+    input.addEventListener("input", paint);
+    paint();
+  }
+
+  function initFields() {
+    inputs.name = $("#inName");
+    inputs.ageF = $("#inAgeF");
+    inputs.ageM = $("#inAgeM");
+    inputs.diag = $("#inDiag");
+    inputs.peso = $("#inPeso");
+    inputs.estatura = $("#inEstatura");
+
+    /* Edad física: sólo números. */
+    inputs.ageF.addEventListener("input", () => {
+      const clean = inputs.ageF.value.replace(/\D+/g, "");
+      if (clean !== inputs.ageF.value) inputs.ageF.value = clean;
+    });
+
+    Object.values(inputs).forEach((el) => el.addEventListener("input", syncFields));
+    buildChips($("#chipsAgeM"), inputs.ageM, AGE_IDEAS);
+    buildChips($("#chipsDiag"), inputs.diag, DIAG_IDEAS);
+    syncFields();
+  }
+
+  Object.assign(FS, { NAME_FONT, VAL_FONT, getValues, syncFields, initFields });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Folio aleatorio y su código de barras (determinista a partir del folio). */
+(function (FS) {
+  "use strict";
+  const { $, $$ } = FS;
+  let folioNum = randomFolio();
+
+  function randomFolio() {
+    return Math.floor(10000 + Math.random() * 90000); /* 10000–99999 */
+  }
+
+  function seededRand(seed) {
+    let t = seed + 0x6d2b79f5;
+    return () => {
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const BARCODE_WIDTH = 228;
+
+  /** Barras del código: [{x, w}] en px de una tarjeta de 800 px. */
+  function barcodeBars() {
+    const rnd = seededRand(folioNum * 7919 + 13);
+    const bars = [];
+    let x = 0;
+    for (;;) {
+      const w = [2, 3, 5][Math.floor(rnd() * 3)];
+      const g = [2, 3, 4][Math.floor(rnd() * 3)];
+      if (x + w > BARCODE_WIDTH) break;
+      bars.push({ x, w });
+      x += w + g;
+    }
+    return bars;
+  }
+
+  function folioText() {
+    return "N.º " + String(folioNum).padStart(5, "0");
+  }
+
+  function syncFolio() {
+    $$(".pv-folio").forEach((el) => { el.textContent = folioText(); });
+    $("#folioTxt").textContent = folioText();
+    const bc = $("#pvBarcode");
+    bc.replaceChildren(
+      ...barcodeBars().map((b) => {
+        const i = document.createElement("i");
+        i.style.left = b.x / 8 + "cqw";
+        i.style.width = b.w / 8 + "cqw";
+        return i;
+      })
+    );
+  }
+
+  function initFolio() {
+    $("#btnFolio").addEventListener("click", () => {
+      folioNum = randomFolio();
+      syncFolio();
+    });
+    syncFolio();
+  }
+
+  Object.assign(FS, { BARCODE_WIDTH, barcodeBars, folioText, initFolio });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Free Spirits World Tour 2026 · todas las fechas.
+   Lista oficial anunciada (OCESA / Live Nation, marzo 2026) + la segunda
+   fecha de CDMX (7 AGO, Palacio de los Deportes) confirmada en la prensa
+   mexicana.
+
+   Para agregar o corregir una fecha, edita sólo este archivo:
+   TD(id, mes, día, ciudad, código, recinto). El prefijo del id
+   (ar-, us-, mx-…) decide en qué país aparece. */
+(function (FS) {
+  "use strict";
+  const MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+  const DIAS = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
+
+  const TD = (id, m, day, city, code, venue) => ({ id, y: 2026, m, day, city, code, venue });
+
+  const COUNTRY_NAMES = {
+    ar: "Argentina", us: "Estados Unidos", ca: "Canadá", mx: "México",
+    uk: "Reino Unido", be: "Bélgica", it: "Italia", es: "España",
+    pt: "Portugal", de: "Alemania", ch: "Suiza", at: "Austria",
+    dk: "Dinamarca", se: "Suecia", fr: "Francia", nl: "Países Bajos",
+    pr: "Puerto Rico", br: "Brasil", cl: "Chile", pe: "Perú"
+  };
+
+  const TOUR_DATES = [
+    /* Latinoamérica · Apertura */
+    TD("ar-bue", 5, 14, "Buenos Aires", "BUE", "Movistar Arena"),
+    TD("ar-ros", 5, 17, "Rosario", "ROS", "Metropolitano Rosario"),
+    TD("ar-cor", 5, 21, "Córdoba", "COR", "Plaza de la Música"),
+    TD("ar-mdz", 5, 24, "Mendoza", "MDZ", "Arena Maipú"),
+
+    /* Norteamérica */
+    TD("us-mor", 5, 31, "Morrison, CO", "MOR", "Red Rocks Amphitheatre"),
+    TD("us-irv", 6, 2, "Irving, TX", "IRV", "The Pavilion at Toyota Music Factory"),
+    TD("us-atx", 6, 4, "Austin, TX", "ATX", "Moody Amphitheater"),
+    TD("us-hou", 6, 7, "Houston, TX", "HOU", "713 Music Hall"),
+    TD("us-nsh", 6, 9, "Nashville, TN", "NSH", "Ryman Auditorium"),
+    TD("us-atl", 6, 10, "Atlanta, GA", "ATL", "Coca-Cola Roxy"),
+    TD("us-mia", 6, 12, "Miami Beach, FL", "MIA", "Fillmore Miami Beach"),
+    TD("us-orl", 6, 14, "Orlando, FL", "ORL", "House of Blues"),
+    TD("us-phl", 6, 16, "Philadelphia, PA", "PHL", "The Met Philadelphia"),
+    TD("us-was", 6, 17, "Washington, DC", "WAS", "The Anthem"),
+    TD("us-nyc", 6, 19, "Nueva York, NY", "NYC", "Radio City Music Hall"),
+    TD("ca-tor", 6, 23, "Toronto, ON", "TOR", "HISTORY"),
+    TD("us-det", 6, 24, "Detroit, MI", "DET", "The Fillmore Detroit"),
+    TD("ca-mtl", 6, 26, "Montreal, QC", "MTL", "MTELUS"),
+    TD("us-bos", 6, 27, "Boston, MA", "BOS", "MGM Music Hall at Fenway"),
+    TD("us-chi", 6, 30, "Chicago, IL", "CHI", "Aragon Ballroom"),
+    TD("us-msp", 7, 3, "Minneapolis, MN", "MSP", "The Fillmore Minneapolis"),
+    TD("us-sea", 7, 7, "Seattle, WA", "SEA", "Paramount Theatre"),
+    TD("ca-van", 7, 8, "Vancouver, BC", "VAN", "Queen Elizabeth Theatre"),
+    TD("us-sfo", 7, 11, "San Francisco, CA", "SFO", "The Masonic"),
+    TD("us-ana", 7, 13, "Anaheim, CA", "ANA", "House of Blues"),
+    TD("us-lax", 7, 16, "Los Ángeles, CA", "LAX", "Greek Theatre"),
+    TD("us-las", 7, 18, "Las Vegas, NV", "LAS", "Fontainebleau Las Vegas"),
+    TD("us-san", 7, 21, "San Diego, CA", "SAN", "Cal Coast Credit Union Open Air Theatre"),
+    TD("us-phx", 7, 24, "Phoenix, AZ", "PHX", "Arizona Financial Theatre"),
+
+    /* México */
+    TD("mx-mty", 7, 31, "Monterrey", "MTY", "Auditorio Banamex"),
+    TD("mx-gdl", 8, 2, "Guadalajara", "GDL", "Auditorio Telmex"),
+    TD("mx-qro", 8, 4, "Querétaro", "QRO", "Auditorio Josefa Ortiz de Domínguez"),
+    TD("mx-cdmx1", 8, 6, "CDMX", "CDMX", "Palacio de los Deportes"),
+    TD("mx-cdmx2", 8, 7, "CDMX", "CDMX", "Palacio de los Deportes"),
+    TD("mx-pue", 8, 9, "Puebla", "PUE", "Auditorio GNP Seguros"),
+    TD("mx-mid", 8, 12, "Mérida", "MID", "Foro GNP Seguros"),
+
+    /* Reino Unido y Europa */
+    TD("uk-man", 8, 31, "Manchester", "MAN", "O2 Apollo Manchester"),
+    TD("uk-lon", 9, 2, "Londres", "LON", "O2 Academy Brixton"),
+    TD("be-bru", 9, 5, "Bruselas", "BRU", "Forest National"),
+    TD("it-mil", 9, 7, "Milán", "MIL", "Unipol Forum"),
+    TD("es-bcn", 9, 10, "Barcelona", "BCN", "Palau Sant Jordi"),
+    TD("pt-lis", 9, 13, "Lisboa", "LIS", "Sala Tejo"),
+    TD("es-mad", 9, 17, "Madrid", "MAD", "Movistar Arena"),
+    TD("de-cgn", 9, 20, "Colonia", "CGN", "Palladium"),
+    TD("ch-zrh", 9, 21, "Zúrich", "ZRH", "Halle 622"),
+    TD("at-vie", 9, 23, "Viena", "VIE", "Gasometer"),
+    TD("dk-cph", 9, 25, "Copenhague", "CPH", "KB Hallen"),
+    TD("se-sto", 9, 26, "Estocolmo", "STO", "ANNEXET"),
+    TD("fr-par", 9, 29, "París", "PAR", "Zénith Paris"),
+    TD("nl-ams", 10, 1, "Ámsterdam", "AMS", "AFAS Live"),
+    TD("de-ber", 10, 4, "Berlín", "BER", "Velodrom"),
+
+    /* Latinoamérica · Cierre */
+    TD("pr-sju", 11, 8, "San Juan", "SJU", "Coliseo de Puerto Rico"),
+    TD("br-sao", 11, 18, "São Paulo", "SAO", "Espaço Unimed"),
+    TD("br-rio", 11, 20, "Río de Janeiro", "RIO", "Vivo Rio"),
+    TD("cl-scl", 11, 23, "Santiago", "SCL", "Movistar Arena"),
+    TD("pe-lim", 11, 27, "Lima", "LIM", "Costa 21")
+  ];
+
+  Object.assign(FS, { MESES, DIAS, COUNTRY_NAMES, TOUR_DATES });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Selector de fechas del tour (agrupado por país) y texto de «Ingresos». */
+(function (FS) {
+  "use strict";
+  const { $, pad2, fitScale, TOUR_DATES, COUNTRY_NAMES, MESES, DIAS } = FS;
+  const MONO_FONT = '500 15.5px "IBM Plex Mono", monospace';
+
+  const selected = new Set();
+  const buttons = new Map();   /* id → función que repinta el botón */
+  const countries = [];        /* [{badge, details, dates}] */
+
+  const byDate = (a, b) => (a.m - b.m) || (a.day - b.day);
+
+  function selectedDates() {
+    return TOUR_DATES.filter((dt) => selected.has(dt.id)).sort(byDate);
+  }
+
+  /* Fechas seguidas en la misma ciudad y mes se juntan: «06 Y 07 AGO». */
+  function tourGroups() {
+    const groups = [];
+    selectedDates().forEach((dt) => {
+      const last = groups[groups.length - 1];
+      if (last && last.city === dt.city && last.m === dt.m && last.y === dt.y) last.items.push(dt);
+      else groups.push({ city: dt.city, code: dt.code, m: dt.m, y: dt.y, items: [dt] });
+    });
+    return groups;
+  }
+
+  function groupFull(g) {
+    const days = g.items.map((dt) => pad2(dt.day));
+    const dstr = days.length === 1 ? days[0] : days.slice(0, -1).join(", ") + " Y " + days[days.length - 1];
+    return `${dstr} ${MESES[g.m - 1]} ${g.y} · ${g.city.toUpperCase()}`;
+  }
+
+  function groupShort(g) {
+    const days = g.items.map((dt) => pad2(dt.day));
+    const dstr = days.length === 1 ? days[0] : days[0] + "–" + days[days.length - 1];
+    return `${dstr} ${MESES[g.m - 1]} ${g.code}`;
+  }
+
+  /** Hasta dos renglones para el campo «Ingresos · Tour» del carnet. */
+  function ingresoLines() {
+    const groups = tourGroups();
+    if (!groups.length) return ["—"];
+    if (groups.length <= 2) return groups.map(groupFull);
+    const shorts = groups.map(groupShort);
+    const line1 = shorts.slice(0, 2).join(" · ");
+    const rest = shorts.slice(2);
+    let line2 = rest.slice(0, 2).join(" · ");
+    if (rest.length > 2) line2 += ` · +${rest.length - 2} MÁS`;
+    return [line1, line2];
+  }
+
+  function makeDateBtn(dt) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "date-btn";
+    const wd = DIAS[new Date(Date.UTC(dt.y, dt.m - 1, dt.day)).getUTCDay()];
+    const top = document.createElement("b");
+    top.textContent = `${wd} ${pad2(dt.day)} ${MESES[dt.m - 1]} ${dt.y}`;
+    const sub = document.createElement("span");
+    sub.textContent = `${dt.city} · ${dt.venue}`;
+    b.append(top, sub);
+
+    const paint = () => {
+      const on = selected.has(dt.id);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    };
+    b.addEventListener("click", () => {
+      if (selected.has(dt.id)) selected.delete(dt.id);
+      else selected.add(dt.id);
+      paint();
+      syncTour();
+    });
+    buttons.set(dt.id, paint);
+    paint();
+    return b;
+  }
+
+  function buildPicker() {
+    /* Países en el orden en que el tour los visita. */
+    const order = [];
+    const datesByCountry = {};
+    TOUR_DATES.forEach((dt) => {
+      const prefix = dt.id.split("-")[0];
+      if (!datesByCountry[prefix]) { datesByCountry[prefix] = []; order.push(prefix); }
+      datesByCountry[prefix].push(dt);
+    });
+
+    const root = $("#tourAll");
+    order.forEach((prefix) => {
+      const dates = datesByCountry[prefix].slice().sort(byDate);
+
+      const det = document.createElement("details");
+      det.className = "tour-country";
+      det.dataset.country = prefix;
+
+      const sum = document.createElement("summary");
+      sum.className = "tour-country-summary";
+
+      const name = document.createElement("span");
+      name.className = "tour-country-name";
+      name.textContent = COUNTRY_NAMES[prefix] || prefix.toUpperCase();
+
+      const meta = document.createElement("span");
+      meta.className = "tour-country-meta";
+      const count = document.createElement("span");
+      count.className = "tour-country-count";
+      count.textContent = dates.length + (dates.length === 1 ? " fecha" : " fechas");
+      const badge = document.createElement("span");
+      badge.className = "tour-country-badge";
+      badge.hidden = true;
+      meta.append(count, badge);
+
+      const chev = document.createElement("span");
+      chev.className = "tour-country-chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = "▾";
+
+      sum.append(name, meta, chev);
+
+      const grid = document.createElement("div");
+      grid.className = "date-grid";
+      dates.forEach((dt) => grid.appendChild(makeDateBtn(dt)));
+
+      det.append(sum, grid);
+      root.appendChild(det);
+      countries.push({ badge, details: det, dates });
+    });
+
+    $("#tourMainHint").textContent = `${order.length} PAÍSES · ${TOUR_DATES.length} FECHAS`;
+  }
+
+  function syncTour() {
+    const lines = ingresoLines();
+
+    const pv = $("#pvDate");
+    let scale = 1;
+    pv.replaceChildren(
+      ...lines.map((ln) => {
+        const s = document.createElement("span");
+        s.textContent = ln;
+        scale = Math.min(scale, fitScale(ln, MONO_FONT, 215));
+        return s;
+      })
+    );
+    pv.style.fontSize = (15.5 * scale) / 8 + "cqw";
+
+    countries.forEach(({ badge, details, dates }) => {
+      const c = dates.filter((dt) => selected.has(dt.id)).length;
+      badge.hidden = !c;
+      badge.textContent = c ? `${c} ✓` : "";
+      details.classList.toggle("has-selected", !!c);
+    });
+
+    const n = selected.size;
+    const sum = $("#tourSummary");
+    if (!n) {
+      sum.innerHTML = "Sin fechas marcadas: tu carnet saldrá sin ingreso. <strong>Marca al menos una.</strong>";
+    } else {
+      const strong = document.createElement("strong");
+      strong.textContent = `${n} ${n === 1 ? "fecha" : "fechas"} en tu carnet:`;
+      sum.replaceChildren(strong, " " + lines.join("  /  "));
+    }
+  }
+
+  function initTour() {
+    buildPicker();
+    $("#btnTourClear").addEventListener("click", () => {
+      selected.clear();
+      buttons.forEach((paint) => paint());
+      syncTour();
+    });
+    syncTour();
+  }
+
+  Object.assign(FS, { MONO_FONT, selectedDates, ingresoLines, syncTour, initTour });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Dibuja el carnet en un <canvas> de 1600 × 1000 px para guardarlo.
+   Todas las coordenadas están en una tarjeta de 800 × 500 (escala ×2). */
+(function (FS) {
+  "use strict";
+  const { getValues, folioText, barcodeBars, ingresoLines } = FS;
+  const SANS = "Archivo, system-ui, sans-serif";
+  const MONO = "\"IBM Plex Mono\", ui-monospace, monospace";
+
+  const C = {
+    bg: "#fffdfa", ink: "#2b2724", muted: "#97867c", line: "#e7e0d8",
+    mauve: "#a08e8a", taupe: "#7e726c", taupeDeep: "#57504c", border: "#ddd5cc"
+  };
+
+  /* Monograma FS (mismas rutas que el SVG del encabezado). */
+  const FS_PATHS = [
+    "M23 156 V69 A46 46 0 0 1 69 23 H139",
+    "M171 156 V69 A46 46 0 0 1 217 23 H299",
+    "M139 183 H69 A46 46 0 0 0 23 229 V320",
+    "M276 157 V251 A46 46 0 0 1 230 297 H149"
+  ];
+
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function setLS(ctx, v) {
+    if ("letterSpacing" in ctx) ctx.letterSpacing = v;
+  }
+
+  function fitFont(ctx, text, weight, base, family, maxW, min) {
+    ctx.font = `${weight} ${base}px ${family}`;
+    const w = ctx.measureText(text).width;
+    const size = w > maxW ? Math.max(min, base * (maxW / w)) : base;
+    ctx.font = `${weight} ${size}px ${family}`;
+    return size;
+  }
+
+  function drawCover(ctx, st, x, y, w, h, r) {
+    const { img } = st;
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * st.zoom;
+    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.save();
+    rr(ctx, x, y, w, h, r);
+    ctx.clip();
+    ctx.drawImage(img, x + (w - dw) * st.px, y + (h - dh) * st.py, dw, dh);
+    ctx.restore();
+  }
+
+  /** Espera a que las fuentes estén cargadas antes de dibujar. */
+  function fontsReady() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all([
+      document.fonts.load("800 33px Archivo, system-ui, sans-serif"),
+      document.fonts.load("700 20px Archivo, system-ui, sans-serif"),
+      document.fonts.load("600 20px Archivo, system-ui, sans-serif"),
+      document.fonts.load('500 16px "IBM Plex Mono", ui-monospace, monospace'),
+      document.fonts.load('600 16px "IBM Plex Mono", ui-monospace, monospace')
+    ]).catch(() => {});
+  }
+
+  /** @param {{st: object}} slot  el recuadro de foto */
+  function drawCarnet(slot) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1600;
+    canvas.height = 1000;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(2, 2);
+
+    const d = getValues();
+    const name = d.name.toUpperCase();
+    const hasVitals = !!(d.peso || d.estatura);
+
+    rr(ctx, 0, 0, 800, 500, 26);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, 800, 500);
+
+    /* Encabezado: cuadro oscuro con el monograma FS en blanco */
+    rr(ctx, 36, 28, 54, 54, 12);
+    ctx.fillStyle = C.taupeDeep;
+    ctx.fill();
+    if (typeof Path2D === "function") {
+      ctx.save();
+      ctx.translate(42.9, 33.2);
+      ctx.scale(0.135, 0.135);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 46;
+      ctx.lineCap = "butt";
+      FS_PATHS.forEach((p) => ctx.stroke(new Path2D(p)));
+      ctx.restore();
+    }
+    ctx.fillStyle = C.ink;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    setLS(ctx, "1px");
+    ctx.font = "800 29px Archivo, system-ui, sans-serif";
+    ctx.fillText("FREE SPIRITS", 104, 57);
+    setLS(ctx, "5px");
+    ctx.font = '500 12.5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.fillStyle = C.muted;
+    ctx.fillText("WELLNESS CENTER", 104, 77);
+    ctx.textAlign = "right";
+    setLS(ctx, "2px");
+    ctx.font = '600 14.5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.fillStyle = C.ink;
+    ctx.fillText("CARNET DE PACIENTE", 764, 52);
+    setLS(ctx, "0px");
+    ctx.font = '500 14.5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.fillStyle = C.muted;
+    ctx.fillText(folioText(), 764, 75);
+    ctx.textAlign = "left";
+    ctx.fillStyle = C.line;
+    ctx.fillRect(36, 104, 728, 1.5);
+
+    /* Foto */
+    rr(ctx, 36, 124, 236, 296, 12);
+    ctx.fillStyle = C.mauve;
+    ctx.fill();
+    if (slot.st.img) {
+      drawCover(ctx, slot.st, 36, 124, 236, 296, 12);
+    } else {
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.font = "800 21px Archivo, system-ui, sans-serif";
+      ctx.fillText("TU FOTO", 154, 268);
+      setLS(ctx, "2px");
+      ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.globalAlpha = 0.88;
+      ctx.fillText("SUBE UNA FOTO", 154, 292);
+      ctx.globalAlpha = 1;
+      setLS(ctx, "0px");
+      ctx.textAlign = "left";
+    }
+
+    /* Campos. Con peso/estatura el bloque se comprime para que la fila
+       extra quepa sin tocar la franja inferior. */
+    const label = (x, y, t) => {
+      setLS(ctx, "3px");
+      ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillStyle = C.muted;
+      ctx.fillText(t, x, y);
+      setLS(ctx, "0px");
+    };
+    const L = hasVitals
+      ? { pac: 134, name: 170, ageL: 208, ageV: 234, diagL: 260, diagV: 286, ingL: 368, ingV: 392, bar: 354, barH: 42 }
+      : { pac: 140, name: 176, ageL: 222, ageV: 250, diagL: 296, diagV: 324, ingL: 368, ingV: 394, bar: 352, barH: 48 };
+
+    label(300, L.pac, "PACIENTE");
+    ctx.fillStyle = C.ink;
+    fitFont(ctx, name, "800", 33, SANS, 440, 16);
+    ctx.fillText(name, 300, L.name);
+
+    label(300, L.ageL, "EDAD FÍSICA");
+    label(536, L.ageL, "EDAD MENTAL");
+    ctx.fillStyle = C.ink;
+    ctx.font = "600 19.5px Archivo, system-ui, sans-serif";
+    ctx.fillText(d.ageF, 300, L.ageV);
+    fitFont(ctx, d.ageM, "600", 19.5, SANS, 205, 11.5);
+    ctx.fillText(d.ageM, 536, L.ageV);
+
+    label(300, L.diagL, "DIAGNÓSTICO");
+    ctx.fillStyle = C.ink;
+    fitFont(ctx, d.diag, "600", 19.5, SANS, 440, 12);
+    ctx.fillText(d.diag, 300, L.diagV);
+
+    if (hasVitals) {
+      label(300, 314, "PESO");
+      label(536, 314, "ESTATURA");
+      ctx.font = "600 19.5px Archivo, system-ui, sans-serif";
+      ctx.fillStyle = C.ink;
+      ctx.fillText(d.peso || "—", 300, 340);
+      ctx.fillText(d.estatura || "—", 536, 340);
+    }
+
+    label(300, L.ingL, "INGRESOS · TOUR");
+    ctx.fillStyle = C.ink;
+    const lines = ingresoLines();
+    lines.forEach((ln, i) => {
+      fitFont(ctx, ln, "500", 15.5, MONO, 215, 10);
+      ctx.fillText(ln, 300, lines.length > 1 ? L.ingV - 6 + i * 22 : L.ingV);
+    });
+
+    ctx.fillStyle = C.ink;
+    barcodeBars().forEach((b) => ctx.fillRect(536 + b.x, L.bar, b.w, L.barH));
+
+    /* Franja inferior */
+    ctx.fillStyle = C.taupe;
+    ctx.fillRect(0, 440, 800, 60);
+    ctx.fillStyle = "#ffffff";
+    setLS(ctx, "2px");
+    ctx.font = "700 16.5px Archivo, system-ui, sans-serif";
+    ctx.fillText("LIBERACIÓN ESPIRITUAL 100%", 36, 478);
+    ctx.textAlign = "right";
+    setLS(ctx, "3px");
+    ctx.font = '500 12.5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.fillText("CUERPO · ALMA · ESPÍRITU", 764, 478);
+    ctx.textAlign = "left";
+    setLS(ctx, "0px");
+    ctx.restore();
+
+    rr(ctx, 1, 1, 798, 498, 25);
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    return canvas;
+  }
+
+  Object.assign(FS, { fontsReady, drawCarnet });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Guardar el carnet en Fotos / Galería.
+   Ruta principal: el menú de compartir del sistema con la imagen adjunta
+   («Guardar imagen» en iPhone, «Guardar en Fotos» en Android).
+   Si el navegador no puede compartir archivos (navegadores dentro de
+   apps, escritorio, iOS viejo), se abre una hoja con la imagen para
+   guardarla con presión larga o clic derecho. */
+(function (FS) {
+  "use strict";
+  const { $, slugify, toast, drawCarnet, fontsReady, getValues } = FS;
+  const SHARE_TITLE = "Mi carnet de paciente — Free Spirits Wellness Center";
+  const DONE_MSG = "¡Listo! Si seleccionaste «Guardar imagen», tu carnet ya está en Fotos.";
+
+  let pending = null;
+  let working = false;
+
+  function dataURLtoBlob(dataURL) {
+    const [head, body] = dataURL.split(",");
+    const mime = (head.match(/:(.*?);/) || [])[1] || "image/png";
+    const bin = atob(body);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  function canvasBlob(canvas) {
+    return new Promise((resolve) => {
+      if (canvas.toBlob) canvas.toBlob((b) => resolve(b || dataURLtoBlob(canvas.toDataURL("image/png"))), "image/png");
+      else resolve(dataURLtoBlob(canvas.toDataURL("image/png")));
+    });
+  }
+
+  function makeFile(blob, filename) {
+    try { return new File([blob], filename, { type: "image/png" }); }
+    catch { return null; }
+  }
+
+  function canShareFile(file) {
+    try {
+      return !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+    } catch {
+      return false;
+    }
+  }
+
+  function openSheet(blob, file) {
+    if (pending) URL.revokeObjectURL(pending.url);
+    pending = { url: URL.createObjectURL(blob), file };
+    $("#saveImg").src = pending.url;
+    $("#btnSaveShare").style.display = canShareFile(file) ? "" : "none";
+    $("#saveModal").classList.add("open");
+  }
+
+  function closeSheet() {
+    $("#saveModal").classList.remove("open");
+  }
+
+  function initSave(slot) {
+    const modal = $("#saveModal");
+    const btn = $("#btnSave");
+
+    $("#btnSaveClose").addEventListener("click", closeSheet);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeSheet(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeSheet();
+    });
+
+    $("#btnSaveShare").addEventListener("click", async () => {
+      if (!pending || !canShareFile(pending.file)) return;
+      try {
+        await navigator.share({ files: [pending.file], title: SHARE_TITLE });
+        closeSheet();
+        toast(DONE_MSG);
+      } catch (err) {
+        if (!err || err.name !== "AbortError") {
+          toast("No se pudo abrir el menú de compartir; mantén presionada la imagen para guardarla en Fotos.");
+        }
+      }
+    });
+
+    btn.addEventListener("click", async () => {
+      if (working) return; /* evita doble toque */
+      working = true;
+      btn.disabled = true;
+      try {
+        await fontsReady();
+        const blob = await canvasBlob(drawCarnet(slot));
+        const file = makeFile(blob, `carnet-${slugify(getValues().rawName)}.png`);
+        if (canShareFile(file)) {
+          try {
+            await navigator.share({ files: [file], title: SHARE_TITLE });
+            toast(DONE_MSG);
+          } catch (err) {
+            /* Cancelar el menú no es error. Cualquier otro fallo
+               (p. ej. se perdió el gesto del usuario) cae a la hoja. */
+            if (!err || err.name !== "AbortError") openSheet(blob, file);
+          }
+        } else {
+          openSheet(blob, file);
+        }
+      } catch (err) {
+        console.error("[carnet] guardar:", err);
+        toast("No se pudo generar tu carnet. Vuelve a intentarlo.");
+      } finally {
+        working = false;
+        btn.disabled = false;
+      }
+    });
+  }
+
+  Object.assign(FS, { initSave });
+})(window.FS = window.FS || {});
+</script>
+    <script>
+/* Punto de entrada: conecta todos los módulos. */
+(function (FS) {
+  "use strict";
+  const { $, initUI, createPhotoSlot, initPhotoUpload, initFields, syncFields, initFolio, initTour, syncTour, initSave } = FS;
+  function start() {
+    initUI();
+
+    const slot = createPhotoSlot($("#boxMain"), $("#imgMain"), $("#phMain"));
+    initPhotoUpload({
+      dz: $("#dzMain"),
+      input: $("#fileMain"),
+      slot,
+      zoom: $("#zoomMain"),
+      title: $("#dzMainTitle"),
+      thumb: $("#dzThumb"),
+      clearBtn: $("#clearMain")
+    });
+
+    initFields();
+    initFolio();
+    initTour();
+    initSave(slot);
+
+    /* Las medidas de texto dependen de la fuente: se recalculan al cargarla. */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { syncFields(); syncTour(); });
+    }
+    requestAnimationFrame(slot.layout);
+  }
+
+  /* Los módulos se ejecutan después de leer el HTML, pero por si acaso: */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})(window.FS = window.FS || {});
+</script>
+  </body>
+</html>

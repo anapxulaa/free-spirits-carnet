@@ -10,6 +10,7 @@ Hecho por **Ana Pau Galindo** · [Instagram](https://www.instagram.com/anapxula)
 index.html            Marcado de la página
 css/styles.css        Todos los estilos
 js/main.js            Punto de entrada: conecta los módulos
+build.py              Genera la versión de un solo archivo
 js/utils.js           Utilidades ($, slugify, medir texto, cargar scripts)
 js/ui.js              Toast y aviso de errores de la foto
 js/photo-loader.js    Abre la foto: JPG/PNG/WebP, HEIC de iPhone, fotos enormes
@@ -25,13 +26,15 @@ js/save.js            Guardar en Fotos / menú de compartir
 
 ## Probarlo en tu compu
 
-Los archivos usan módulos de JavaScript, así que **no funcionan con doble clic** (`file://`). Abre una terminal en esta carpeta y corre:
+Doble clic en `index.html`. **Importante:** tiene que estar junto a sus carpetas `css/` y `js/`; si lo abres solo (o desde la vista previa del zip), la página sale sin diseño. Descomprime primero.
+
+## Versión de un solo archivo
+
+`carnet-de-paciente.html` trae todo adentro (estilos y código), así que funciona aunque lo muevas solo. Si editas algo en `css/` o `js/`, regénérala con:
 
 ```bash
-python3 -m http.server 8000
+python3 build.py
 ```
-
-Luego abre <http://localhost:8000>. (En VS Code también sirve la extensión *Live Server*.)
 
 ## Publicarlo en GitHub Pages
 
