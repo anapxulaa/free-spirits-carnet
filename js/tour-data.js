@@ -1,7 +1,8 @@
 /* Free Spirits World Tour 2026 · todas las fechas.
    Lista oficial anunciada (OCESA / Live Nation, marzo 2026) + fechas
    agregadas después del anuncio: Buenos Aires 15 MAY (Movistar Arena),
-   CDMX 7 AGO (Palacio de los Deportes) y Costa Rica 15 NOV (Parque Viva,
+   CDMX 7 AGO (Palacio de los Deportes), Japón 21–22 OCT (Osaka y Tokio)
+   y Costa Rica 15 NOV (Parque Viva,
    La Guácima, Alajuela; anunciada en junio). Revisada contra prensa y
    boleteras en noviembre de 2026.
 
@@ -19,7 +20,7 @@
     ar: "Argentina", us: "Estados Unidos", ca: "Canadá", mx: "México",
     uk: "Reino Unido", be: "Bélgica", it: "Italia", es: "España",
     pt: "Portugal", de: "Alemania", ch: "Suiza", at: "Austria",
-    dk: "Dinamarca", se: "Suecia", fr: "Francia", nl: "Países Bajos",
+    dk: "Dinamarca", se: "Suecia", fr: "Francia", nl: "Países Bajos", jp: "Japón",
     pr: "Puerto Rico", cr: "Costa Rica", br: "Brasil", cl: "Chile", pe: "Perú"
   };
 
@@ -83,6 +84,10 @@
     TD("fr-par", 9, 29, "París", "PAR", "Zénith Paris"),
     TD("nl-ams", 10, 1, "Ámsterdam", "AMS", "AFAS Live"),
     TD("de-ber", 10, 4, "Berlín", "BER", "Velodrom"),
+
+    /* Japón · primeros shows como headliners */
+    TD("jp-osa", 10, 21, "Osaka", "OSA", "Namba Hatch"),
+    TD("jp-tyo", 10, 22, "Tokio", "TYO", "Toyosu PIT"),
 
     /* Latinoamérica · Cierre */
     TD("pr-sju", 11, 8, "San Juan", "SJU", "Coliseo de Puerto Rico"),
