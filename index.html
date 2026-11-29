@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Haz tu carnet de paciente del Free Spirits Wellness Center: sube tu foto, llena tus datos y marca tus fechas del tour." />
+    <link rel="icon" href="data:," />
+    <title>Carnet de Paciente — Free Spirits Wellness Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <p class="hero-kicker">FREE SPIRITS WELLNESS CENTER ✦ REGISTRO DE PACIENTES</p>
+        <h1>Haz tu carnet de paciente</h1>
+        <p class="lede">Sube tu foto, llena tus datos y marca las fechas del tour a las que fuiste. Al final de la página tu carnet queda listo para guardarlo.</p>
+      </header>
+
+      <div class="layout">
+        <!-- ================= FORMULARIO ================= -->
+        <section class="panel form-panel" aria-label="Datos del carnet">
+          <div class="block">
+            <h2>1 · Tu foto</h2>
+            <div class="dz" id="dzMain">
+              <!-- accept="image/*" a secas: si se agregan extensiones (.heic),
+                   Android abre el explorador de archivos en vez de la galería. -->
+              <input type="file" id="fileMain" accept="image/*" aria-label="Sube tu foto" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <img class="dz-thumb" id="dzThumb" alt="Tu foto elegida" hidden />
+              <span class="dz-title" id="dzMainTitle">Toca o arrastra tu foto</span>
+              <span class="dz-sub">CUALQUIER FOTO DE TU GALERÍA SIRVE</span>
+            </div>
+            <div class="ctl-row">
+              <label class="zoom"><span>Zoom</span><input type="range" id="zoomMain" min="1" max="2.5" step="0.01" value="1" disabled aria-label="Zoom de la foto principal" /></label>
+              <button type="button" class="ghost" id="clearMain">Quitar foto</button>
+            </div>
+            <div class="notice" id="photoNotice" role="alert">
+              <span class="notice-msg" id="photoNoticeMsg"></span>
+              <button type="button" class="notice-close" id="photoNoticeClose" aria-label="Cerrar aviso">×</button>
+            </div>
+            <p class="hint">Cualquier foto sirve, tal cual. Puedes arrastrarla sobre tu carnet para acomodarla.</p>
+          </div>
+
+          <div class="block">
+            <h2>2 · Tus datos de paciente</h2>
+            <label class="field">
+              <span>Paciente · tu nombre</span>
+              <input type="text" id="inName" placeholder="Escribe tu nombre" maxlength="42" autocomplete="off" />
+            </label>
+            <div class="grid2">
+              <label class="field">
+                <span>Edad física</span>
+                <input type="text" id="inAgeF" placeholder="Ej. 25" maxlength="3" inputmode="numeric" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Edad mental</span>
+                <input type="text" id="inAgeM" placeholder="Elige una idea o escribe la tuya" maxlength="40" autocomplete="off" />
+              </label>
+            </div>
+            <div class="chips" id="chipsAgeM" aria-label="Ideas para tu edad mental"></div>
+            <label class="field">
+              <span>Diagnóstico</span>
+              <input type="text" id="inDiag" placeholder="Elige una idea o escribe la tuya" maxlength="46" autocomplete="off" />
+            </label>
+            <div class="chips" id="chipsDiag" aria-label="Ideas para tu diagnóstico"></div>
+            <div class="grid2">
+              <label class="field">
+                <span>Peso · opcional</span>
+                <input type="text" id="inPeso" placeholder="Ej. 62 kg" maxlength="12" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Estatura · opcional</span>
+                <input type="text" id="inEstatura" placeholder="Ej. 1.65 m" maxlength="12" autocomplete="off" />
+              </label>
+            </div>
+            <p class="hint hint-tight">Si los dejas vacíos, no salen en tu carnet.</p>
+            <div class="folio-row">
+              <span class="flabel">FOLIO</span>
+              <code id="folioTxt">N.º 00001</code>
+              <button type="button" class="ghost" id="btnFolio">↻ Otro folio</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <h2>3 · Tus fechas del tour</h2>
+            <p class="hint top">Toca un país y marca <strong>todos</strong> los conciertos a los que fuiste.</p>
+            <details class="tour-main" open>
+              <summary><span>Países del tour</span><span class="tour-main-right"><span class="tour-main-hint" id="tourMainHint"></span><span class="tour-main-chev" aria-hidden="true">▾</span></span></summary>
+              <div id="tourAll"></div>
+            </details>
+            <div class="tour-summary">
+              <p id="tourSummary"></p>
+              <button type="button" class="ghost" id="btnTourClear">Limpiar fechas</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= RESULTADO FINAL ================= -->
+        <section class="preview-col" aria-label="Tu imagen final">
+          <div class="result-head">
+            <h2>Tu carnet, listo</h2>
+            <p>Guárdalo en tu teléfono y compártelo donde quieras.</p>
+          </div>
+          <div>
+            <div class="stage">
+              <p class="stage-label">TU CARNET</p>
+              <div class="carnet" id="carnetCard">
+                <div class="cc-top">
+                  <div class="cc-brand">
+                    <div class="cc-logo" aria-hidden="true">
+                      <svg viewBox="-6 -6 311 332" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="butt" aria-hidden="true"><path d="M23 156 V69 A46 46 0 0 1 69 23 H139"/><path d="M171 156 V69 A46 46 0 0 1 217 23 H299"/><path d="M139 183 H69 A46 46 0 0 0 23 229 V320"/><path d="M276 157 V251 A46 46 0 0 1 230 297 H149"/></svg>
+                    </div>
+                    <div>
+                      <strong>FREE SPIRITS</strong>
+                      <span>WELLNESS CENTER</span>
+                    </div>
+                  </div>
+                  <div class="cc-doc">
+                    <b>CARNET DE PACIENTE</b>
+                    <span class="pv-folio">N.º 00001</span>
+                  </div>
+                </div>
+                <div class="cc-rule"></div>
+                <div class="cc-body">
+                  <div class="cc-photo photo-slot" id="boxMain">
+                    <img id="imgMain" alt="Tu foto en el carnet" draggable="false" />
+                    <div class="photo-ph" id="phMain"><b>TU FOTO</b><span>SUBE UNA FOTO</span></div>
+                  </div>
+                  <div class="cc-fields">
+                    <div class="f">
+                      <label>PACIENTE</label>
+                      <div class="v name" id="pvName">Tu nombre</div>
+                    </div>
+                    <div class="f-row">
+                      <div class="f">
+                        <label>EDAD FÍSICA</label>
+                        <div class="v" id="pvAgeF">—</div>
+                      </div>
+                      <div class="f">
+                        <label>EDAD MENTAL</label>
+                        <div class="v" id="pvAgeM">—</div>
+                      </div>
+                    </div>
+                    <div class="f">
+                      <label>DIAGNÓSTICO</label>
+                      <div class="v" id="pvDiag">—</div>
+                    </div>
+                    <div class="f-row is-hidden" id="pvVitals">
+                      <div class="f">
+                        <label>PESO</label>
+                        <div class="v" id="pvPeso">—</div>
+                      </div>
+                      <div class="f">
+                        <label>ESTATURA</label>
+                        <div class="v" id="pvEstatura">—</div>
+                      </div>
+                    </div>
+                    <div class="f-row bottom">
+                      <div class="f">
+                        <label>INGRESOS · TOUR</label>
+                        <div class="v mono ingreso" id="pvDate">—</div>
+                      </div>
+                      <div class="cc-barcode" id="pvBarcode" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cc-strip">
+                  <b>LIBERACIÓN ESPIRITUAL 100%</b>
+                  <span>CUERPO · ALMA · ESPÍRITU</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="downloads">
+              <button type="button" class="btn-primary dl-carnet" id="btnSave">Guardar mi carnet</button>
+              <p class="hint">Toca <strong>«Guardar mi carnet»</strong> y selecciona <strong>«Guardar imagen»</strong>: queda en tu galería.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>FREE SPIRITS WELLNESS CENTER ✦ CUERPO · ALMA · ESPÍRITU</footer>
+      <p class="credit"><span>Hecho por <strong>Ana Pau Galindo</strong></span><span class="credit-links"><a href="https://www.instagram.com/anapxula" target="_blank" rel="noopener">Instagram · @anapxula</a><a href="https://twitter.com/p4uchix" target="_blank" rel="noopener">Twitter · @p4uchix</a></span></p>
+    </main>
+
+    <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" class="toast-close" id="toastClose" aria-label="Cerrar aviso">×</button></div>
+
+    <div class="save-modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+      <div class="save-card">
+        <h3 id="saveTitle">Guarda tu carnet</h3>
+        <p><strong>Mantén presionada la imagen</strong> y selecciona «Guardar imagen».</p>
+        <img id="saveImg" alt="Tu carnet de paciente, listo para guardar" />
+        <div class="save-actions">
+          <button type="button" class="btn-primary" id="btnSaveShare">Guardar en Fotos</button>
+          <button type="button" class="ghost" id="btnSaveClose">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript><p style="text-align:center;padding:16px">Activa JavaScript para crear tu carnet.</p></noscript>
+  </body>
+</html>
